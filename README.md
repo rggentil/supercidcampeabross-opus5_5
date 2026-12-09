@@ -4,6 +4,8 @@ A retro 8-bit side-scrolling platformer that runs in the browser, starring **El 
 
 Exiled from Castile, the Cid rides out to win back his honour. Run, jump and ride Babieca across three lands to Valencia.
 
+**▶ Play online: https://rggentil.github.io/supercidcampeabross-opus5_5/**
+
 ## Features
 
 - **Three levels:** Vivar (fields of Castile by day), Alcocer (a castle at dusk) and Tévar (pine woods at night). Tévar ends in a boss fight against Count Berenguer of Barcelona.
