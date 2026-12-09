@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Cid Campeador</title>
+<meta name="claude:search" content="A browser platformer game starring El Cid, the medieval Castilian knight. Run and jump through three side-scrolling levels, stomp boars and crows, dodge archers, collect gold coins, find the Tizona sword and ride the white horse Babieca to a castle boss fight. Retro 8-bit pixel art in a crimson and gold frame, in the style of classic NES platform games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a pixel chanson de gesta — bold, playful, a little epic.
+   IDEA: an illuminated manuscript page whose miniature is a playable game.
+   PICTURE: the game canvas itself, framed in gold like a manuscript miniature.
+   COLOUR and TYPE: Castilian crimson field, gold leaf, parchment; Pirata One + Press Start 2P.
+   LAYOUT: modest title, then the framed game, then controls and the legend of the quest. */
+:root{color-scheme:dark;--bg:#4a0c11;--bg2:#2b0609;--gold:#e8b13c;--gold2:#a8741c;--parch:#f3e3bf;--ink:#f6ead0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif;overflow-x:clip;
+  background-image:radial-gradient(ellipse at 50% 20%,#6d1219 0%,var(--bg) 45%,var(--bg2) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M16 34h16V22h-3v-4h-3v4h-4v-4h-3v4h-3z' fill='%23e8b13c' fill-opacity='.06'/%3E%3C/svg%3E");
+  background-blend-mode:normal;background-attachment:fixed}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,36px) max(4vw,12px) 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+header{text-align:center}
+h1{font-family:"Pirata One",Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;color:var(--gold);
+  text-shadow:0 2px 0 #5a2c00,0 4px 14px rgba(0,0,0,.5);text-wrap:balance}
+header p{margin:6px 0 0;color:#e9cfa6;font-size:16px;max-width:60ch}
+.frame{position:relative;width:100%;max-width:min(1152px,calc((100vh - 230px) * 384 / 224));min-width:300px;padding:10px;border-radius:6px;
+  background:linear-gradient(145deg,#f6cf6a,var(--gold) 30%,var(--gold2) 70%,#f0c25a);box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 0 0 2px #5a3200}
+.frame::before{content:"";position:absolute;inset:5px;border:2px solid rgba(90,50,0,.55);border-radius:3px;pointer-events:none}
+canvas{display:block;width:100%;aspect-ratio:384/224;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;border-radius:2px;
+  box-shadow:0 0 0 2px #3a1d00;touch-action:none;cursor:pointer}
+.frame:fullscreen{max-width:none;display:flex;align-items:center;justify-content:center;background:#000;padding:0;border-radius:0}
+.frame:fullscreen canvas{width:auto;height:100%;max-width:100%;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%;max-width:1152px}
+.bar button{font:13px "Press Start 2P",monospace;color:#2b1400;background:var(--parch);border:2px solid #5a3200;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;
+  box-shadow:0 3px 0 #5a3200}
+.bar button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3200}
+.bar button:focus-visible,.pad button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:15px;color:#f0dcb6}
+.keys span{white-space:nowrap}
+kbd{font:11px "Press Start 2P",monospace;background:#2b0609;color:var(--gold);border:1px solid var(--gold2);border-radius:4px;padding:4px 6px;margin-right:4px}
+.pad{display:none;width:100%;max-width:1152px;justify-content:space-between;align-items:center;user-select:none;-webkit-user-select:none;touch-action:none}
+.pad .grp{display:flex;gap:12px}
+.pad button{width:68px;height:68px;border-radius:50%;border:3px solid #5a3200;background:var(--parch);color:#2b1400;font:16px "Press Start 2P",monospace;
+  box-shadow:0 4px 0 #5a3200;touch-action:none}
+.pad button.on{transform:translateY(3px);box-shadow:0 1px 0 #5a3200;background:var(--gold)}
+@media (pointer:coarse){.pad{display:flex}.keys{display:none}}
+.legend{width:100%;max-width:1152px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:6px}
+.legend div{background:rgba(243,227,191,.08);border:1px solid rgba(232,177,60,.35);border-radius:6px;padding:12px 14px;font-size:15px;color:#efdcb8}
+.legend b{display:block;font-family:"Pirata One",Georgia,serif;font-weight:400;font-size:22px;color:var(--gold);line-height:1.1;margin-bottom:4px}
+footer{font-size:13px;color:#c9a77c;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Super Cid Campeador</h1>
+    <p>Exiled from Castile, Rodrigo Díaz de Vivar rides out to win back his honour. Run, jump and ride Babieca across three lands to Valencia.</p>
+  </header>
+
+  <div class="frame" id="frame">
+    <canvas id="game" width="384" height="224" tabindex="0" aria-label="Super Cid Campeador game screen"></canvas>
+  </div>
+
+  <div class="pad" id="pad" aria-label="Touch controls">
+    <div class="grp"><button data-k="left" aria-label="Left">&#9664;</button><button data-k="right" aria-label="Right">&#9654;</button></div>
+    <div class="grp"><button data-k="b" aria-label="Run and sword">B</button><button data-k="jump" aria-label="Jump">A</button></div>
+  </div>
+
+  <div class="bar">
+    <button id="btnStart">Start</button>
+    <button id="btnPause">Pause</button>
+    <button id="btnMute">Sound: on</button>
+    <button id="btnFull">Full screen</button>
+  </div>
+
+  <div class="keys">
+    <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> move</span>
+    <span><kbd>Space</kbd> or <kbd>Z</kbd> or <kbd>&uarr;</kbd> jump</span>
+    <span><kbd>X</kbd> or <kbd>Shift</kbd> run &amp; swing Tizona</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>M</kbd> sound</span>
+  </div>
+
+  <section class="legend" aria-label="How to play">
+    <div><b>Royal chests</b>Strike the red blocks with the golden castle from below. They hold maravedís, armour and better.</div>
+    <div><b>Shield &amp; Tizona</b>The shield lets you take one hit and break stone bricks. The sword Tizona lets you swing at foes with X.</div>
+    <div><b>Babieca</b>Find the golden horseshoe and gallop on Babieca: faster, and every foe you touch is thrown aside.</div>
+    <div><b>The banner</b>Reach the banner of Castile at the end of each land. In the pine woods of Tévar, the Count awaits.</div>
+  </section>
+
+  <footer>An original game. Every sprite, tile and tune is drawn and played by code in your browser.</footer>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+</body>
+</html>
